@@ -17,10 +17,12 @@
     return;
   }
 
-  navigator.serviceWorker.register("sw.js").then(function (reg) {
+  // updateViaCache:"none" stops the browser serving sw.js itself out of its
+  // 10-minute HTTP cache, which would otherwise hide new deploys from an
+  // already-installed app.
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
     say(navigator.onLine ? "Ready - installed and up to date" : "Ready - offline", "ok");
 
-    // A waiting worker means new code shipped while the app was open.
     reg.addEventListener("updatefound", function () {
       var sw = reg.installing;
       if (!sw) return;
@@ -30,13 +32,18 @@
         }
       });
     });
+
+    // A home-screen app is usually resumed, not launched, so a check on load
+    // alone would miss deploys for days. Re-check whenever it comes forward.
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") reg.update();
+    });
   }).catch(function (err) {
     // Never fail silently: a check that only reports good news can't tell
     // "working" from "my check is broken".
     say("Service worker failed: " + (err && err.message ? err.message : err), "warn");
   });
 
-  // The new worker takes over as soon as it activates, so reload once to pick it up.
   var refreshing = false;
   navigator.serviceWorker.addEventListener("controllerchange", function () {
     if (refreshing) return;

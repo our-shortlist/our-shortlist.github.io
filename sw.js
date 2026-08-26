@@ -1,8 +1,15 @@
 /* Shortlist service worker.
-   Network-first for everything same-origin, cache as the fallback. That way the
-   home-screen app can never pin itself to week-old code (the classic iOS PWA trap),
-   but still opens with no signal. */
-var VERSION = "m0-2";
+
+   Network-first for same-origin GETs, own cache as the fallback.
+
+   The subtlety that matters: GitHub Pages serves everything with
+   Cache-Control: max-age=600, and a plain fetch() inside a service worker
+   still goes through the browser HTTP cache. So "network-first" silently
+   means "ten-minute-old-copy-first" unless the shell is fetched with
+   cache: "no-store". Without this, a deploy can take 10 minutes to reach an
+   already-open home-screen app - the classic iOS PWA staleness trap.
+   Images are left on the normal cache path; they are versioned by CACHE. */
+var VERSION = "m0-3";
 var CACHE = "shortlist-" + VERSION;
 var SHELL = [
   "./",
@@ -14,10 +21,22 @@ var SHELL = [
   "icons/apple-touch-icon.png"
 ];
 
+// Shell files must never be served from a stale HTTP cache.
+function isShell(url) {
+  var p = url.pathname;
+  return p === "/" || /\.(html|js|json)$/.test(p);
+}
+
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(SHELL);
+      // Fetch each one bypassing the HTTP cache, so a fresh install can't
+      // bake in the copy the browser happens to be holding.
+      return Promise.all(SHELL.map(function (path) {
+        return fetch(path, { cache: "no-store", credentials: "same-origin" })
+          .then(function (res) { if (res && res.ok) return c.put(path, res); })
+          .catch(function () { /* one bad asset must not fail the install */ });
+      }));
     }).then(function () {
       return self.skipWaiting();
     })
@@ -38,13 +57,16 @@ self.addEventListener("activate", function (e) {
 
 self.addEventListener("fetch", function (e) {
   var req = e.request;
+  if (req.method !== "GET") return;               // POSTs to the backend: not ours
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // cross-origin: not ours
 
-  // Only GETs are cacheable, and the backend is cross-origin - leave both alone.
-  if (req.method !== "GET") return;
-  if (new URL(req.url).origin !== self.location.origin) return;
+  var live = (req.mode === "navigate" || isShell(url))
+    ? fetch(req.url, { cache: "no-store", credentials: "same-origin" })
+    : fetch(req);
 
   e.respondWith(
-    fetch(req).then(function (res) {
+    live.then(function (res) {
       if (res && res.ok) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
