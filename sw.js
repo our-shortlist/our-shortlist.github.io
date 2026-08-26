@@ -2,7 +2,7 @@
    Network-first for everything same-origin, cache as the fallback. That way the
    home-screen app can never pin itself to week-old code (the classic iOS PWA trap),
    but still opens with no signal. */
-var VERSION = "m0-1";
+var VERSION = "m0-2";
 var CACHE = "shortlist-" + VERSION;
 var SHELL = [
   "./",
