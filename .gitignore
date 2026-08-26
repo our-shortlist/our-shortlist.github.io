@@ -1,0 +1,12 @@
+# This repo carries the app only. Working notes, planning docs and setup values
+# stay on the local machine - none of them belong in a public repository.
+PLAN.md
+CLAUDE.md
+RUNBOOK.md
+SETUP-PRIVATE.md
+SEED-DATA.md
+
+# Never, under any circumstances
+*.key
+.env
+secrets*

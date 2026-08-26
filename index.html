@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://m.media-amazon.com https://books.google.com https://books.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'">
+<title>Shortlist</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shortlist">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#FDF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14100E" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#FDF8F3; --surface:#FFFFFF; --surface-2:#F6EDE4; --line:#E8DDD2;
+  --text:#241C16; --muted:#6B5D52;
+  --accent:#E0742B; --accent-soft:#FBEADC; --on-accent:#FFFFFF;
+  --go:#5F8F4B;
+  --radius:18px; --pad:20px;
+  --shadow:0 1px 2px rgba(36,28,22,.06), 0 8px 24px rgba(36,28,22,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14100E; --surface:#1F1A16; --surface-2:#2A231D; --line:#3A312A;
+    --text:#F5EFE8; --muted:#A99C90;
+    --accent:#F0873D; --accent-soft:#2E2118; --on-accent:#1A1614;
+    --go:#7FB069;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  min-height:100svh;
+  padding:max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  display:flex; flex-direction:column;
+}
+.wrap{width:100%; max-width:560px; margin:0 auto; flex:1; display:flex; flex-direction:column}
+header{display:flex; align-items:center; gap:12px; padding:8px 4px 28px}
+.mark{
+  width:40px; height:40px; border-radius:11px; background:var(--accent);
+  display:grid; place-content:center; gap:5px; padding:9px 8px; flex:none;
+}
+.mark i{display:block; height:4px; border-radius:2px; background:var(--on-accent)}
+.mark i:nth-child(1){width:24px} .mark i:nth-child(2){width:24px} .mark i:nth-child(3){width:15px}
+h1{font-size:20px; font-weight:650; letter-spacing:-.01em; margin:0}
+.hero{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:28px var(--pad); box-shadow:var(--shadow); text-align:center;
+}
+.hero h2{font-size:26px; line-height:1.25; letter-spacing:-.02em; margin:0 0 10px; font-weight:680}
+.hero p{color:var(--muted); margin:0 auto; max-width:34ch}
+.tiles{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px}
+.tile{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:16px 14px; display:flex; align-items:center; gap:10px; min-height:64px;
+}
+.tile:nth-child(5){grid-column:1 / -1}
+.dot{width:10px; height:10px; border-radius:50%; background:var(--accent); flex:none}
+.tile b{font-weight:600; font-size:15px}
+.status{
+  margin-top:18px; display:flex; align-items:center; justify-content:center; gap:9px;
+  color:var(--muted); font-size:14px; text-align:center;
+}
+.pip{width:8px; height:8px; border-radius:50%; background:var(--muted); flex:none}
+.pip.ok{background:var(--go)}
+.pip.warn{background:var(--accent)}
+footer{margin-top:auto; padding:26px 4px 6px; color:var(--muted); font-size:12.5px; text-align:center}
+@media (prefers-reduced-motion: no-preference){
+  .hero,.tile{animation:rise .45s cubic-bezier(.2,.7,.3,1) backwards}
+  .tile:nth-child(1){animation-delay:.04s} .tile:nth-child(2){animation-delay:.08s}
+  .tile:nth-child(3){animation-delay:.12s} .tile:nth-child(4){animation-delay:.16s}
+  .tile:nth-child(5){animation-delay:.20s}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h1>Shortlist</h1>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Everything we keep meaning to do.</h2>
+      <p>Books, films, shows, dinners and days out &mdash; in one place, and picked for us when we can&rsquo;t decide.</p>
+    </section>
+
+    <div class="tiles">
+      <div class="tile"><span class="dot"></span><b>Eat</b></div>
+      <div class="tile"><span class="dot"></span><b>Watch</b></div>
+      <div class="tile"><span class="dot"></span><b>Read</b></div>
+      <div class="tile"><span class="dot"></span><b>Do</b></div>
+      <div class="tile"><span class="dot"></span><b>Go</b></div>
+    </div>
+
+    <p class="status"><span class="pip" id="pip"></span><span id="status">Starting up&hellip;</span></p>
+  </main>
+
+  <footer>Setup in progress &middot; <span id="ver">M0</span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
